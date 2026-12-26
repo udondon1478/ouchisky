@@ -97,7 +97,8 @@ async function deleteFile(file: Misskey.entities.DriveFile) {
 	globalEvents.emit('driveFilesDeleted', [file]);
 }
 
-export function getDriveFileMenu(file: Misskey.entities.DriveFile, folder?: Misskey.entities.DriveFolder | null): MenuItem[] {
+/** 自分のドライブファイルを操作する際のメニュー */
+export function getDriveFileMenu(file: Misskey.entities.DriveFile, moveAction = () => move(file)): MenuItem[] {
 	const _isImage = file.type.startsWith('image/');
 
 	const menuItems: MenuItem[] = [];
@@ -114,7 +115,7 @@ export function getDriveFileMenu(file: Misskey.entities.DriveFile, folder?: Miss
 	}, {
 		text: i18n.ts.move,
 		icon: 'ti ti-folder-symlink',
-		action: () => move(file),
+		action: moveAction,
 	}, {
 		text: file.isSensitive ? i18n.ts.unmarkAsSensitive : i18n.ts.markAsSensitive,
 		icon: file.isSensitive ? 'ti ti-eye' : 'ti ti-eye-exclamation',
@@ -130,6 +131,7 @@ export function getDriveFileMenu(file: Misskey.entities.DriveFile, folder?: Miss
 		icon: 'ti ti-pencil',
 		action: () => os.post({
 			initialFiles: [file],
+			instant: true,
 		}),
 	}, {
 		text: i18n.ts.copyUrl,
