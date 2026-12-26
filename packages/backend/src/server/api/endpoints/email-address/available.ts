@@ -5,7 +5,7 @@
 
 import { Injectable } from '@nestjs/common';
 import { Endpoint } from '@/server/api/endpoint-base.js';
-import { EmailService } from '@/core/EmailService.js';
+import { UtilityService } from '@/core/UtilityService.js';
 
 export const meta = {
 	tags: ['users'],
@@ -39,10 +39,12 @@ export const paramDef = {
 @Injectable()
 export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-disable-line import/no-default-export
 	constructor(
-		private emailService: EmailService,
+		private utilityService: UtilityService,
 	) {
-		super(meta, paramDef, async (ps, me) => {
-			return await this.emailService.validateEmailForAccount(ps.emailAddress);
+		super(meta, paramDef, async (ps) => {
+			// 旧クライアント向けの形式チェック。登録可否の最終判定はサインアップ時に行う。
+			const available = this.utilityService.validateEmailFormat(ps.emailAddress);
+			return { available, reason: available ? null : 'format' };
 		});
 	}
 }

@@ -1,6 +1,8 @@
 .autogen
 .github
 .travis
+.claude
+.agents
 .vscode
 .config
 Dockerfile
@@ -10,9 +12,10 @@ packages/*/built
 packages/*/built/
 src-js/
 db/
-.devcontainer/compose.yml
+.devcontainer
 node_modules/
 packages/*/node_modules
+packages-private/
 redis/
 files/
 fluent-emojis/
